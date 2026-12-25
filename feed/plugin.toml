@@ -1,0 +1,31 @@
+id = "feed"
+version = "0.1.0"
+publisher = "charoiteset"
+api = 2
+entry = "main.js"
+permissions = ["fs:data", "fs:project", "sessions:read"] # fs:project lists the projects an agent can start in
+
+[[contributes.block]]
+id = "prs"
+title = "Feed"
+icon = "git-pull-request"
+slots = ["sidebar", "right", "tab"]
+
+# The number beside Feed in the sidebar. My build of Mako reads it from the block named after the page with "-count".
+[[contributes.block]]
+id = "prs-count"
+title = "Feed count"
+icon = "git-pull-request"
+
+[[contributes.command]]
+id = "add"
+title = "Add a note to Up next"
+
+# helper.mjs runs this when it has an answer. From the palette it only draws the panel again.
+[[contributes.command]]
+id = "update"
+title = "Refresh Feed"
+
+[contributes.settings]
+model = { type = "select", label = "Model for To do", description = "Reads the project and suggests what to do.", default = "Auto (Sonnet)", options = ["Auto (Sonnet)", "Haiku", "Sonnet", "Opus", "Fable"] }
+fix_model = { type = "select", label = "Model for Fix via agent", description = "Auto uses the agent and model Mako starts with.", default = "Auto (as in Mako)", options = ["Auto (as in Mako)", "Haiku", "Sonnet", "Opus", "Fable"] }

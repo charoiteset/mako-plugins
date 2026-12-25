@@ -1,0 +1,12 @@
+.DS_Store
+dist/
+waiting/
+# Tools that only work on the publisher's Mac
+prepare.py
+rebuild.sh
+publish.sh
+check-private.sh
+UPDATING.md
+common/
+readmes/
+images/agent-map/
